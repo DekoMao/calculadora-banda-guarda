@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Demonstrativa de Banda de Guarda — Qualidade que se Aplica</title>
+<style>
+  :root {
+    --navy: #0f1e33;
+    --slate: #1a2c44;
+    --cream: #f4f1ea;
+    --amber: #d9822b;
+    --green: #2e7d5b;
+    --red: #b43e3e;
+    --muted: #b9c3d2;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin: 0; background: var(--navy); color: var(--cream); line-height: 1.5; padding: 24px 16px; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header { border-left: 6px solid var(--amber); padding-left: 16px; margin-bottom: 24px; }
+  .badge { display: inline-block; background: var(--amber); color: var(--navy); font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 4px; letter-spacing: .5px; }
+  h1 { margin: 8px 0 4px; font-size: 26px; }
+  .sub { color: var(--muted); margin: 0; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .card { background: var(--slate); border: 1px solid #2d4566; border-radius: 8px; padding: 18px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  input, select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #3c587e; background: #102036; color: var(--cream); font-size: 15px; margin-bottom: 12px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  button { cursor: pointer; border: none; border-radius: 6px; padding: 10px 14px; font-weight: 700; font-size: 13px; }
+  .btn-primary { background: var(--amber); color: var(--navy); }
+  .btn-sec { background: #263e5e; color: var(--cream); border: 1px solid #3c587e; }
+  .status-box { padding: 16px; border-radius: 8px; border: 2px solid var(--amber); background: #13243b; margin-bottom: 16px; }
+  .status-title { font-size: 20px; font-weight: 800; margin: 0 0 6px; }
+  .bar-wrap { position: relative; height: 34px; background: #102036; border-radius: 6px; overflow: hidden; border: 1px solid #3c587e; margin: 14px 0 8px; }
+  .zone { position: absolute; top: 0; height: 100%; }
+  .marker { position: absolute; top: -4px; width: 4px; height: 42px; background: #ffffff; }
+  .interval { position: absolute; top: 10px; height: 14px; background: rgba(255,255,255,0.35); border: 1px solid #fff; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #2d4566; }
+  th { color: var(--amber); }
+  .note { font-size: 12px; color: var(--muted); border-top: 1px solid #2d4566; padding-top: 12px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">QUALIDADE QUE SE APLICA • FERRAMENTA DEMONSTRATIVA</span>
+    <h1>Calculadora de Banda de Guarda e Regra de Decisão</h1>
+    <p class="sub">Avalie se uma medição próxima da tolerância garante conformidade considerando a incerteza expandida U (k = 2).</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <label for="nome">Característica / Peça (Simulação)</label>
+      <input id="nome" value="Suporte metálico-plástico (Cota A)">
+      <label for="lie">Limite Inferior (LIE)</label>
+      <input id="lie" type="number" step="0.001" value="23.80">
+      <label for="lse">Limite Superior (LSE)</label>
+      <input id="lse" type="number" step="0.001" value="24.20">
+    </div>
+    <div class="card">
+      <label for="med">Valor Medido</label>
+      <input id="med" type="number" step="0.001" value="24.18">
+      <label for="u">Incerteza Expandida U (±, k=2)</label>
+      <input id="u" type="number" step="0.001" value="0.04">
+      <label for="unidade">Unidade</label>
+      <input id="unidade" value="mm">
+      <div class="btns">
+        <button class="btn-primary" onclick="avaliar(true)">Avaliar e Adicionar</button>
+        <button class="btn-sec" onclick="carregarExemplos()">Carregar 3 Exemplos</button>
+        <button class="btn-sec" onclick="exportarCSV()">Exportar CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-box" id="resultado"></div>
+
+  <div class="card">
+    <strong>Histórico da Sessão (Simulação Local)</strong>
+    <table>
+      <thead>
+        <tr><th>Característica</th><th>Medido</th><th>U (±)</th><th>Intervalo [m−U, m+U]</th><th>Faixa Aceita (w=U)</th><th>Classificação</th></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p class="note">
+      <strong>Limites deste modelo:</strong> Ferramenta educacional executada localmente no navegador, sem envio de dados. Usa banda de guarda simétrica (w = U, regra conservadora) para demonstrar zonas de aceitação garantida, incerteza e rejeição garantida. Não substitui procedimento interno, certificado de calibração, análise de risco ou regra de decisão contratual (ex.: ILAC-G8 / ISO 14253-1).
+    </p>
+  </div>
+</div>
+
+<script>
+const registros = [];
+function fmt(n) { return Number(n).toFixed(3).replace('.', ','); }
+
+function classificar(lie, lse, med, u) {
+  const gaLow = lie + u, gaHigh = lse - u;
+  const intLow = med - u, intHigh = med + u;
+  if (lie >= lse || u < 0) return { erro: "Verifique se LIE < LSE e U >= 0." };
+  if (gaLow >= gaHigh) return { erro: "Incerteza U é grande demais para a tolerância (não há zona de aceitação garantida)." };
+  if (med >= gaLow && med <= gaHigh) {
+    return { status: "ACEITAÇÃO GARANTIDA", cor: "var(--green)", desc: "Intervalo inteiro dentro da especificação (risco de falsa aceitação controlado pela banda de guarda).", gaLow, gaHigh, intLow, intHigh };
+  }
+  if (med < lie - u || med > lse + u) {
+    return { status: "REJEIÇÃO GARANTIDA", cor: "var(--red)", desc: "Intervalo inteiro fora dos limites de especificação.", gaLow, gaHigh, intLow, intHigh };
+  }
+  return { status: "ZONA DE INCERTEZA", cor: "var(--amber)", desc: "A medição está dentro ou próxima da borda, mas o intervalo [m − U, m + U] cruza o limite de tolerância. Exige regra de decisão definida antes de liberar.", gaLow, gaHigh, intLow, intHigh };
+}
+
+function avaliar(adicionar) {
+  const nome = document.getElementById('nome').value.trim() || "Item";
+  const lie = parseFloat(document.getElementById('lie').value);
+  const lse = parseFloat(document.getElementById('lse').value);
+  const med = parseFloat(document.getElementById('med').value);
+  const u = parseFloat(document.getElementById('u').value);
+  const un = document.getElementById('unidade').value.trim() || "mm";
+  const res = classificar(lie, lse, med, u);
+  const box = document.getElementById('resultado');
+  if (res.erro) {
+    box.style.borderColor = "var(--red)";
+    box.innerHTML = `<p class="status-title" style="color:var(--red)">Entrada inválida</p><p>${res.erro}</p>`;
+    return;
+  }
+  box.style.borderColor = res.cor;
+  const span = (lse - lie) + 4 * u;
+  const minX = lie - 2 * u;
+  const pct = v => Math.max(0, Math.min(100, ((v - minX) / span) * 100));
+  box.innerHTML = `
+    <p class="status-title" style="color:${res.cor}">${res.status}</p>
+    <p style="margin:0 0 8px">Medido: <strong>${fmt(med)} ${un}</strong> | Intervalo provável: <strong>${fmt(res.intLow)} a ${fmt(res.intHigh)} ${un}</strong> | Aceitação garantida (w=U): <strong>${fmt(res.gaLow)} a ${fmt(res.gaHigh)} ${un}</strong></p>
+    <p style="margin:0;color:var(--muted);font-size:14px">${res.desc}</p>
+    <div class="bar-wrap">
+      <div class="zone" style="left:${pct(lie)}%;width:${pct(res.gaLow)-pct(lie)}%;background:rgba(217,130,43,0.45)"></div>
+      <div class="zone" style="left:${pct(res.gaLow)}%;width:${pct(res.gaHigh)-pct(res.gaLow)}%;background:rgba(46,125,91,0.55)"></div>
+      <div class="zone" style="left:${pct(res.gaHigh)}%;width:${pct(lse)-pct(res.gaHigh)}%;background:rgba(217,130,43,0.45)"></div>
+      <div class="interval" style="left:${pct(res.intLow)}%;width:${Math.max(1,pct(res.intHigh)-pct(res.intLow))}%"></div>
+      <div class="marker" style="left:${pct(med)}%"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">
+      <span>LIE: ${fmt(lie)} ${un}</span><span>Zona Verde: ${fmt(res.gaLow)}–${fmt(res.gaHigh)} ${un}</span><span>LSE: ${fmt(lse)} ${un}</span>
+    </div>
+  `;
+  if (adicionar) {
+    registros.push({ nome, med: `${fmt(med)} ${un}`, u: `${fmt(u)} ${un}`, interv: `${fmt(res.intLow)} a ${fmt(res.intHigh)} ${un}`, faixa: `${fmt(res.gaLow)} a ${fmt(res.gaHigh)} ${un}`, status: res.status });
+    renderTabela();
+  }
+}
+
+function renderTabela() {
+  document.getElementById('tbody').innerHTML = registros.map(r =>
+    `<tr><td>${r.nome}</td><td>${r.med}</td><td>${r.u}</td><td>${r.interv}</td><td>${r.faixa}</td><td><strong>${r.status}</strong></td></tr>`
+  ).join('');
+}
+
+function carregarExemplos() {
+  registros.length = 0;
+  [[ "Amostra 01 (Borda)", 23.80, 24.20, 24.18, 0.04 ],
+   [ "Amostra 02 (Centro)", 23.80, 24.20, 24.12, 0.04 ],
+   [ "Amostra 03 (Fora)", 23.80, 24.20, 24.25, 0.04 ]].forEach(([n, lie, lse, m, u]) => {
+    const r = classificar(lie, lse, m, u);
+    registros.push({ nome: n, med: `${fmt(m)} mm`, u: `${fmt(u)} mm`, interv: `${fmt(r.intLow)} a ${fmt(r.intHigh)} mm`, faixa: `${fmt(r.gaLow)} a ${fmt(r.gaHigh)} mm`, status: r.status });
+  });
+  renderTabela();
+  document.getElementById('med').value = "24.18";
+  avaliar(false);
+}
+
+function exportarCSV() {
+  if (!registros.length) return alert("Adicione ou carregue exemplos primeiro.");
+  const header = "Caracteristica;Medido;Incerteza_U;Intervalo;Faixa_Aceita;Classificacao\n";
+  const rows = registros.map(r => `${r.nome};${r.med};${r.u};${r.interv};${r.faixa};${r.status}`).join("\n");
+  const blob = new Blob(["\uFEFF" + header + rows], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "avaliacao_banda_de_guarda_simulada.csv";
+  a.click();
+}
+
+carregarExemplos();
+</script>
+</body>
+</html>
