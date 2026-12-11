@@ -3,7 +3,7 @@
 
 Ferramenta web estática e gratuita desenvolvida como complemento prático da **Edição 02** da newsletter **Qualidade que se Aplica**, por **Wanderley Uchôa**.
 
-🔗 **Acessar online:** [dekomao.github.io/calculadora-banda-guarda/](https://dekomao.github.io/calculadora-banda-guarda/)
+🔗 **Acessar online:** [calculadora-banda-guarda/](https://dekomao.github.io/calculadora-banda-guarda/)
 
 ---
 
@@ -24,7 +24,7 @@ Permite avaliar, de forma visual e imediata, se uma medição próxima aos limit
 
 ## Como usar
 
-1. Acesse diretamente pelo [GitHub Pages](https://www.google.com/search?q=https://dekomao.github.io/calculadora-banda-guarda/) ou baixe o arquivo `index.html` para abrir localmente no navegador (funciona offline, sem cadastro e sem envio de dados).
+1. Acesse diretamente pelo [GitHub Pages](https://dekomao.github.io/calculadora-banda-guarda/) ou baixe o arquivo `index.html` para abrir localmente no navegador (funciona offline, sem cadastro e sem envio de dados).
 2. Clique em **Carregar 3 Exemplos** para explorar o cenário demonstrativo.
 3. Preencha os valores reais da sua cota e clique em **Avaliar e Adicionar**.
 4. Clique em **Exportar CSV** para registrar a simulação.
