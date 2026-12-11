@@ -3,7 +3,7 @@
 
 Ferramenta web estática e gratuita desenvolvida como complemento prático da **Edição 02** da newsletter **Qualidade que se Aplica**, por **Wanderley Uchôa**.
 
-🔗 **Acessar online:** [https://dekomao.github.io/calculadora-banda-guarda/](https://www.google.com/search?q=https://dekomao.github.io/calculadora-banda-guarda/)
+🔗 **Acessar online:** [https://dekomao.github.io/calculadora-banda-guarda/](dekomao.github.io/calculadora-banda-guarda/)
 
 ---
 
